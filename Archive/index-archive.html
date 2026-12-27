@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matt the Helpful Handyman — SF Peninsula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E6;
+    --paper-dim:#EDE7D6;
+    --ink:#22282B;
+    --ink-soft:#4B5459;
+    --denim:#2E5A72;
+    --denim-dark:#1F3E4F;
+    --amber:#E3A008;
+    --amber-dark:#B87F05;
+    --line:#D8D0BC;
+    --white:#FFFDF8;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--amber-dark);outline-offset:2px;}
+
+  /* ---------- Ruler divider (signature element) ---------- */
+  .ruler{width:100%;height:34px;overflow:hidden;}
+  .ruler svg{width:100%;height:100%;display:block;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.35rem;text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .brand .dot{width:10px;height:10px;background:var(--amber);border-radius:50%;flex:none;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{
+    font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;
+    text-decoration:none;color:var(--ink-soft);
+  }
+  .nav-links a:hover{color:var(--denim);}
+  .call-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--denim);color:var(--white);
+    padding:9px 18px;border-radius:999px;
+    font-size:0.85rem;font-weight:600;text-decoration:none;
+    white-space:nowrap;
+  }
+  .call-pill:hover{background:var(--denim-dark);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:76px 0 0;position:relative;background:linear-gradient(180deg, rgba(34,40,43,0.0) 0%, var(--paper) 92%), url('assets/kitchen-after.jpg') center 30%/cover no-repeat;}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg, rgba(20,26,29,0.86) 0%, rgba(20,26,29,0.72) 42%, rgba(20,26,29,0.25) 68%, rgba(245,241,230,0) 82%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .hero-inner{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+    padding-bottom:64px;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    color:var(--amber);letter-spacing:0.04em;
+    background:rgba(245,241,230,0.12);
+    padding:6px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--amber);border-radius:50%;}
+  .hero h1{
+    font-size:clamp(2.6rem,5.2vw,4.4rem);
+    line-height:0.98;
+    font-weight:900;
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--amber);
+    position:relative;
+  }
+  .hero p.lede{
+    font-size:1.15rem;color:rgba(255,253,248,0.82);max-width:46ch;margin:22px 0 32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border-radius:var(--radius);
+    font-weight:600;font-size:0.95rem;text-decoration:none;
+    border:2px solid transparent;cursor:pointer;
+    font-family:'Work Sans',sans-serif;
+  }
+  .btn-primary{background:var(--amber);color:var(--ink);}
+  .btn-primary:hover{background:var(--amber-dark);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-outline:hover{border-color:var(--denim);color:var(--denim);}
+
+  .hero .btn-outline{border-color:rgba(255,253,248,0.7);color:var(--white);}
+  .hero .btn-outline:hover{border-color:var(--amber);color:var(--amber);}
+
+  .hero-card{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:26px;
+    box-shadow:0 18px 40px -20px rgba(34,40,43,0.25);
+    transform:rotate(1.2deg);
+  }
+  .hero-card .ticket-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:14px;
+  }
+  .hero-card .ticket-head span{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--ink-soft);}
+  .hero-card h3{font-size:1.1rem;margin-bottom:12px;}
+  .hero-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .hero-list li{display:flex;gap:10px;align-items:flex-start;font-size:0.92rem;color:var(--ink-soft);}
+  .checkmark{
+    flex:none;width:18px;height:18px;border-radius:4px;
+    background:var(--denim);color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.65rem;margin-top:2px;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:72px 0;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem);}
+  .section-head p{color:var(--ink-soft);margin-top:14px;font-size:1.02rem;}
+
+  /* ---------- Services ---------- */
+  .services{background:var(--paper-dim);}
+  .service-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .group{
+    background:var(--white);border:1px solid var(--line);border-radius:8px;
+    padding:26px 26px 10px;
+  }
+  .group-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .group-num{
+    font-family:'IBM Plex Mono',monospace;color:var(--amber-dark);font-size:0.85rem;
+    border:1.5px solid var(--amber-dark);border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .group h3{font-size:1.25rem;}
+  .checklist{list-style:none;margin:0 0 16px;padding:0;}
+  .checklist li{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 0;border-top:1px solid var(--line);
+    font-size:0.94rem;
+  }
+  .checklist li:first-child{border-top:none;}
+  .box{
+    flex:none;width:16px;height:16px;border:1.5px solid var(--denim);border-radius:3px;position:relative;
+  }
+  .box::after{
+    content:"";position:absolute;left:3px;top:0px;width:5px;height:8px;
+    border-right:2px solid var(--denim);border-bottom:2px solid var(--denim);
+    transform:rotate(40deg);
+  }
+
+  /* ---------- About ---------- */
+  .about-inner{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+  .about-figure{
+    background:var(--denim-dark);border-radius:10px;padding:34px;color:var(--white);
+    position:relative;overflow:hidden;
+  }
+  .about-figure::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,0.06) 1.5px,transparent 1.5px);
+    background-size:16px 16px;
+  }
+  .about-figure h3{color:var(--white);font-size:1.6rem;position:relative;}
+  .about-figure p{color:rgba(255,253,248,0.82);position:relative;margin-top:10px;font-size:0.95rem;}
+  .stat-row{display:flex;gap:26px;margin-top:26px;position:relative;flex-wrap:wrap;}
+  .stat{font-family:'IBM Plex Mono',monospace;}
+  .stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;color:var(--amber);}
+  .stat span{font-size:0.78rem;color:rgba(255,253,248,0.7);}
+  .about-copy p{color:var(--ink-soft);margin:0 0 16px;font-size:1.02rem;}
+  .about-copy p:first-of-type{font-size:1.15rem;color:var(--ink);}
+
+  /* ---------- Process ---------- */
+  .process{background:var(--paper-dim);}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px;}
+  .step .tag{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--amber-dark);}
+  .step h3{font-size:1.1rem;margin:8px 0;}
+  .step p{color:var(--ink-soft);font-size:0.9rem;margin:0;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;
+  }
+  .gallery-item{
+    position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);
+  }
+  .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item .tag{
+    position:absolute;left:10px;bottom:10px;
+    background:rgba(20,26,29,0.78);color:var(--white);
+    font-family:'IBM Plex Mono',monospace;font-size:0.7rem;
+    padding:5px 10px;border-radius:999px;letter-spacing:0.02em;
+  }
+  .gallery-item.wide{grid-column:span 2;}
+  .gallery-item.tall{grid-row:span 2;}
+
+  /* ---------- Reviews ---------- */
+  .review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .review-card{
+    background:var(--white);border:1px solid var(--line);border-radius:8px;
+    padding:26px;position:relative;
+  }
+  .review-card .stars{color:var(--amber-dark);letter-spacing:2px;font-size:0.95rem;margin-bottom:12px;}
+  .review-card p.quote{
+    font-size:1.02rem;color:var(--ink);margin:0 0 18px;
+  }
+  .review-foot{
+    display:flex;align-items:center;gap:12px;
+    border-top:1px dashed var(--line);padding-top:14px;
+  }
+  .review-avatar{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    background:var(--denim);color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  }
+  .review-foot h4{font-family:'Work Sans',sans-serif;text-transform:none;font-size:0.92rem;margin:0;font-weight:600;}
+  .review-foot span{font-size:0.78rem;color:var(--ink-soft);}
+
+  /* ---------- Area ---------- */
+  .area-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;
+    background:var(--white);border:1px solid var(--line);border-radius:10px;padding:36px 40px;
+  }
+  .area-inner h2{font-size:1.7rem;}
+  .area-inner p{color:var(--ink-soft);margin-top:8px;max-width:46ch;}
+  .pin{
+    font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:var(--denim);
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--denim-dark);color:var(--white);}
+  .contact .section-head h2{color:var(--white);}
+  .contact .section-head p{color:rgba(255,253,248,0.75);}
+  .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .contact-info{display:flex;flex-direction:column;gap:22px;}
+  .info-item{display:flex;gap:14px;align-items:flex-start;}
+  .info-icon{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    background:rgba(255,253,248,0.1);display:flex;align-items:center;justify-content:center;
+    color:var(--amber);font-size:1.1rem;
+  }
+  .info-item h4{font-family:'Work Sans',sans-serif;text-transform:none;font-size:0.95rem;margin:0 0 4px;font-weight:600;}
+  .info-item a, .info-item span{color:rgba(255,253,248,0.8);font-size:0.94rem;text-decoration:none;}
+  .info-item a:hover{color:var(--amber);}
+
+  form{background:var(--white);border-radius:10px;padding:30px;color:var(--ink);}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;color:var(--ink-soft);}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;
+    font-family:'Work Sans',sans-serif;font-size:0.95rem;background:var(--paper);color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--denim);outline:none;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .submit-btn{width:100%;justify-content:center;background:var(--amber);border:none;font-size:1rem;padding:15px;}
+  .submit-btn:hover{background:var(--amber-dark);}
+  .form-note{font-size:0.78rem;color:var(--ink-soft);margin-top:10px;text-align:center;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:rgba(255,253,248,0.7);padding:36px 0;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.85rem;}
+  .footer-inner .brand{color:var(--white);font-size:1.05rem;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:flex-start;padding:18px 24px;gap:16px;
+      transform:translateY(-130%);transition:transform 0.25s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-card{transform:none;order:-1;}
+    .service-groups{grid-template-columns:1fr;}
+    .about-inner{grid-template-columns:1fr;}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;}
+    .gallery-item.wide{grid-column:span 2;}
+    .contact-inner{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .area-inner{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand"><span class="dot"></span>Matt the Helpful Handyman</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#work">Recent work</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#process">How it works</a>
+      <a href="#contact">Contact</a>
+      <a class="call-pill" href="tel:+16503957822">📞 (650) 395-7822</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Serving the Peninsula, San Jose to San Francisco</div>
+      <h1>Fixed right,<br><em>the first time.</em></h1>
+      <p class="lede">From a leaky faucet to a full room of drywall, Matt handles the jobs on your list so you don't have to. One call, one honest quote, one job done properly.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get a free quote</a>
+        <a href="tel:+16503957822" class="btn btn-outline">Call (650) 395-7822</a>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="ticket-head">
+        <span>WORK ORDER</span>
+        <span class="mono">#0001</span>
+      </div>
+      <h3>Today's punch list</h3>
+      <ul class="hero-list">
+        <li><span class="checkmark">✓</span>Patch drywall in hallway</li>
+        <li><span class="checkmark">✓</span>Reseal kitchen sink</li>
+        <li><span class="checkmark">✓</span>Hang new gutters, west side</li>
+        <li><span class="checkmark">✓</span>Assemble nursery furniture</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+      <rect width="1200" height="34" fill="var(--denim)"></rect>
+      <g stroke="#F5F1E6" stroke-width="2">
+        <path id="ticks"></path>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The full punch list</div>
+      <h2>Services, grouped by the job</h2>
+      <p>If it's on this list, it's already in Matt's van. Don't see your job? Ask anyway — most requests fit somewhere.</p>
+    </div>
+    <div class="service-groups">
+      <div class="group reveal">
+        <div class="group-head"><div class="group-num">01</div><h3>Walls &amp; Drywall</h3></div>
+        <ul class="checklist">
+          <li><span class="box"></span>Drywall installation or replacement</li>
+          <li><span class="box"></span>Drywall repair</li>
+          <li><span class="box"></span>Wall patching</li>
+          <li><span class="box"></span>Wall finish installation or replacement</li>
+          <li><span class="box"></span>Wall finish repair</li>
+          <li><span class="box"></span>Interior painting</li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div class="group-head"><div class="group-num">02</div><h3>Doors, Gutters &amp; Grout</h3></div>
+        <ul class="checklist">
+          <li><span class="box"></span>Door installation</li>
+          <li><span class="box"></span>Door repair</li>
+          <li><span class="box"></span>Gutter installation</li>
+          <li><span class="box"></span>Gutter repair</li>
+          <li><span class="box"></span>Gutter cleaning</li>
+          <li><span class="box"></span>Grout cleaning</li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div class="group-head"><div class="group-num">03</div><h3>Plumbing &amp; Appliances</h3></div>
+        <ul class="checklist">
+          <li><span class="box"></span>Plumbing installation or replacement</li>
+          <li><span class="box"></span>Plumbing repair</li>
+          <li><span class="box"></span>Appliance installation</li>
+          <li><span class="box"></span>Handyman caulking</li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <div class="group-head"><div class="group-num">04</div><h3>Furniture &amp; Home Prep</h3></div>
+        <ul class="checklist">
+          <li><span class="box"></span>Furniture assembly</li>
+          <li><span class="box"></span>Furniture disassembly</li>
+          <li><span class="box"></span>Handyman assembly</li>
+          <li><span class="box"></span>Childproofing</li>
+          <li><span class="box"></span>Petproofing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Recent work</div>
+      <h2>A few jobs from the punch list</h2>
+      <p>A sample of finished work around the Peninsula — appliance setups, wall finishes, and storage builds.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide tall reveal">
+        <img src="assets/kitchen-after.jpg" alt="Kitchen with newly painted navy accent wall and framed art">
+        <span class="tag">Interior painting</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/laundry-after.jpg" alt="Finished laundry room with washer and dryer installed side by side">
+        <span class="tag">Appliance installation</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/bedroom-wall.jpg" alt="Bedroom with a whitewashed brick accent wall">
+        <span class="tag">Wall finish</span>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/laundry-before.jpg" alt="Stacked washer and dryer in a laundry nook">
+        <span class="tag">Appliance installation</span>
+      </div>
+      <div class="gallery-item wide reveal">
+        <img src="assets/garage-storage.jpg" alt="Garage workshop with built-in shelving, pegboard, and cabinets">
+        <span class="tag">Storage &amp; shelving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div class="about-figure reveal">
+      <h3>Why homeowners call Matt</h3>
+      <p>No subcontractors, no upsell script — the person who quotes the job is the person who shows up and does it.</p>
+      <div class="stat-row">
+        <div class="stat"><b>20+</b><span>services offered</span></div>
+        <div class="stat"><b>1</b><span>point of contact</span></div>
+        <div class="stat"><b>2</b><span>cities bookending the route: SJ–SF</span></div>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <p>Matt the Helpful Handyman is a one-person operation built around a simple idea: homeowners shouldn't need three different specialists for one Saturday's worth of repairs.</p>
+      <p>Whether it's a single sticking door or a full room of drywall and paint, Matt walks through the job with you first, gives a straight quote, and works the list until it's done — no surprise line items, no half-finished punch list.</p>
+      <p>Based on the Peninsula and working the corridor between San Jose and San Francisco, Matt takes on the small jobs other contractors skip and the mid-size jobs that don't need a full crew.</p>
+      <a href="#contact" class="btn btn-primary" style="margin-top:8px;">Tell me about your job</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What homeowners say</div>
+      <h2>Real jobs, real reviews</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I was looking for someone to install a skylight in my spare room. Matt's prices were competitive, and the skylight added a ton of new light, making the room feel more open and spacious. Great to work with — he communicated well and I really appreciated his professionalism."</p>
+        <div class="review-foot">
+          <div class="review-avatar">F</div>
+          <div><h4>F.S.</h4><span>Skylight installation</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Matt did a great job assembling three pieces of furniture for me! He was able to come on short notice, was very professional, and did excellent work. I'm very happy with the results and would definitely recommend Matt to anyone looking for a reliable handyman!"</p>
+        <div class="review-foot">
+          <div class="review-avatar">C</div>
+          <div><h4>Chanelle W.</h4><span>Furniture assembly</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Matt was very nice, friendly, and professional. He helped with replacing our door knob and drawer hinge, reinforcing our broken drawer with an L hinge, and removing an old hard drive from a laptop. Quick to perform the handy tasks — thanks Matt!"</p>
+        <div class="review-foot">
+          <div class="review-avatar">N</div>
+          <div><h4>Norases V.</h4><span>Door &amp; drawer repair</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Matt is amazing to work with. He helped install curtains, fixed a tricky pocket door issue, and even fixed my stove when the ignition wasn't lighting. Reasonable prices, and he left my place clean afterward. Great attitude and very trustworthy."</p>
+        <div class="review-foot">
+          <div class="review-avatar">H</div>
+          <div><h4>Helen S.</h4><span>Curtains, door &amp; stove repair</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Matt is very kind, respectful — took off his shoes to work in my home — punctual, and does great work. He helped me put together my couch and delicate upholstery. Pricing is very competitive. Will definitely use his service in the future!"</p>
+        <div class="review-foot">
+          <div class="review-avatar">M</div>
+          <div><h4>Michael C.</h4><span>Furniture assembly</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From first call to finished list</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="tag">STEP 01</div>
+        <h3>Reach out</h3>
+        <p>Call, text, or send the form with what needs fixing — as much or as little detail as you've got.</p>
+      </div>
+      <div class="step reveal">
+        <div class="tag">STEP 02</div>
+        <h3>Get a quote</h3>
+        <p>Matt follows up to scope the job and gives you a clear, honest price before anything starts.</p>
+      </div>
+      <div class="step reveal">
+        <div class="tag">STEP 03</div>
+        <h3>Pick a time</h3>
+        <p>Find a slot that works for your schedule — evenings and weekends available.</p>
+      </div>
+      <div class="step reveal">
+        <div class="tag">STEP 04</div>
+        <h3>Job done</h3>
+        <p>Matt works the list, cleans up after, and walks you through what was done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="area">
+  <div class="wrap">
+    <div class="area-inner reveal">
+      <div>
+        <h2>Serving the Peninsula</h2>
+        <p>Based between San Jose and San Francisco, taking jobs throughout the corridor.</p>
+        <div class="pin">📍 SF Bay Area Peninsula — San Jose to San Francisco</div>
+      </div>
+      <a href="tel:+16503957822" class="btn btn-outline">Check if I cover your area</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get a free quote</div>
+      <h2>Tell Matt what needs fixing</h2>
+      <p>Send the details below, or skip the form and call or email directly — whatever's easiest.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <h4>Call or text</h4>
+            <a href="tel:+16503957822">(650) 395-7822</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:MattTheHelpfulHandyman@gmail.com">MattTheHelpfulHandyman@gmail.com</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Service area</h4>
+            <span>SF Bay Area Peninsula — San Jose to San Francisco</span>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='Thanks — Matt will get back to you shortly.';">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" required placeholder="(555) 555-5555">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="service">What do you need done?</label>
+          <select id="service">
+            <option>Walls &amp; drywall</option>
+            <option>Doors, gutters &amp; grout</option>
+            <option>Plumbing &amp; appliances</option>
+            <option>Furniture &amp; home prep</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Job details</label>
+          <textarea id="details" rows="4" placeholder="A few sentences about the job..."></textarea>
+        </div>
+        <button class="btn submit-btn" type="submit">Send &amp; get a quote</button>
+        <p class="form-note">Matt typically replies within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="brand">Matt the Helpful Handyman</div>
+    <div>(650) 395-7822 · MattTheHelpfulHandyman@gmail.com · SF Peninsula</div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // ruler ticks
+  const ticks = document.getElementById('ticks');
+  let d = '';
+  for (let x = 0; x <= 1200; x += 12) {
+    const tall = x % 60 === 0;
+    d += `M${x} 0 L${x} ${tall ? 16 : 9} `;
+  }
+  ticks.setAttribute('d', d);
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

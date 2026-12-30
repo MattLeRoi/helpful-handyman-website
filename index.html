@@ -616,7 +616,7 @@
           <div class="info-icon">✉️</div>
           <div>
             <h4>Email</h4>
-            <a href="mailto:Matt@TheHelpfulHandymanMatt.com">Matt@TheHelpfulHandymanMatt.com</a>
+            <a href="mailto:Matt@HelpfulHandymanMatt.com">Matt@HelpfulHandymanMatt.com</a>
           </div>
         </div>
         <div class="info-item">
@@ -629,7 +629,6 @@
       </div>
       <form id="quoteForm" action="https://formspree.io/f/mjyrzyra" method="POST">
         <input type="hidden" name="_subject" value="New quote request — The Helpful Handyman">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;">
         <div class="field-row">
           <div class="field">
             <label for="name">Name</label>
@@ -669,7 +668,7 @@
 <footer>
   <div class="wrap footer-inner">
     <div class="brand">The Helpful Handyman</div>
-    <div>(650) 395-7822 · Matt@TheHelpfulHandymanMatt.com · Serving the Peninsula</div>
+    <div>(650) 395-7822 · Matt@HelpfulHandymanMatt.com · Serving the Peninsula</div>
   </div>
 </footer>
 
@@ -729,7 +728,7 @@
     } catch (err) {
       console.error('Quote form failed:', err);
       formStatus.className = 'form-status err';
-      formStatus.textContent = 'Sorry, that didn’t go through. Please call or text (650) 395-7822, or email Matt@TheHelpfulHandymanMatt.com.';
+      formStatus.textContent = 'Sorry, that didn’t go through. Please call or text (650) 395-7822, or email Matt@HelpfulHandymanMatt.com.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = label;
